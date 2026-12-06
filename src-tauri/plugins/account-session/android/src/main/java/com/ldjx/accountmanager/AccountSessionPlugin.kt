@@ -194,6 +194,37 @@ class AccountSessionPlugin(private val activity: Activity) : Plugin(activity) {
     }
 
     @Command
+    fun getSystemColors(invoke: Invoke) {
+        val result = JSObject()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            try {
+                val groups = listOf("accent1", "accent2", "accent3", "neutral1", "neutral2")
+                val steps = listOf(0, 10, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000)
+                for (group in groups) {
+                    val tones = JSObject()
+                    for (step in steps) {
+                        val resId = activity.resources.getIdentifier(
+                            "system_" + group + "_" + step,
+                            "color",
+                            "android"
+                        )
+                        if (resId != 0) {
+                            val color = activity.resources.getColor(resId, activity.theme)
+                            tones.put(step.toString(), String.format("#%06X", 0xFFFFFF and color))
+                        }
+                    }
+                    if (tones.length() > 0) {
+                        result.put(group, tones)
+                    }
+                }
+            } catch (e: Exception) {
+                // System dynamic colors unavailable; the frontend keeps its default palette.
+            }
+        }
+        invoke.resolve(result)
+    }
+
+    @Command
     fun subscribeEvents(invoke: Invoke) {
         val args = invoke.parseArgs(SubscribeEventsArgs::class.java)
         AccountSessionCoordinator.setEventChannel(args.channel)

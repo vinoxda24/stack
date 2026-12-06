@@ -1,22 +1,31 @@
 import { english } from "./locales/en";
+import { indonesian } from "./locales/id";
 
-export type AppLanguage = "zh-CN" | "en";
+export type AppLanguage = "zh-CN" | "en" | "id";
 
 const LANGUAGE_STORAGE_KEY = "maam_language";
-const translations: Readonly<Record<string, string>> = english;
+const translations: Readonly<Record<AppLanguage, Readonly<Record<string, string>>>> = {
+  "zh-CN": {} as Readonly<Record<string, string>>,
+  en: english,
+  id: indonesian,
+};
 
 function loadLanguage(): AppLanguage {
   try {
     const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (saved === "zh-CN" || saved === "en") return saved;
+    if (saved === "zh-CN" || saved === "en" || saved === "id") return saved;
   } catch {
   }
-  return /^zh(?:-|$)/i.test(navigator.language) ? "zh-CN" : "en";
+  const navLang = navigator.language.toLowerCase();
+  if (navLang.startsWith("zh")) return "zh-CN";
+  if (navLang.startsWith("en")) return "en";
+  // Stack: bahasa bawaan versi ini adalah Bahasa Indonesia.
+  return "id";
 }
 
 let language = loadLanguage();
 document.documentElement.lang = language;
-document.title = language === "en" ? "叠号 · AI Account Manager" : "叠号";
+document.title = language === "en" ? "Stack · AI Account Manager" : "Stack";
 
 export function getLanguage(): AppLanguage {
   return language;
@@ -25,7 +34,7 @@ export function getLanguage(): AppLanguage {
 export function setLanguage(next: AppLanguage): void {
   language = next;
   document.documentElement.lang = next;
-  document.title = next === "en" ? "叠号 · AI Account Manager" : "叠号";
+  document.title = next === "en" ? "Stack · AI Account Manager" : "Stack";
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
   } catch {
@@ -51,12 +60,14 @@ function interpolate(message: string, values: MessageValue[]): string {
 }
 
 export function t(source: string, ...values: MessageValue[]): string {
-  const message = language === "en" && Object.hasOwn(translations, source) ? translations[source] : source;
+  const dict = translations[language];
+  const message = dict && Object.hasOwn(dict, source) ? dict[source] : source;
   return interpolate(message, values);
 }
 
 export function tHtml(source: string, ...values: MessageValue[]): string {
-  const message = language === "en" && Object.hasOwn(translations, source) ? escapeHtml(translations[source]) : source;
+  const dict = translations[language];
+  const message = dict && Object.hasOwn(dict, source) ? escapeHtml(dict[source]) : source;
   return interpolate(message, values);
 }
 
@@ -204,6 +215,41 @@ const BACKEND_EXACT_EN: Readonly<Record<string, string>> = {
   "仅账号管理页可以推送云端同步": "Only Account Manager can push cloud sync",
 };
 
+const BACKEND_EXACT_ID: Readonly<Record<string, string>> = {
+  "每日上限": "Batas harian",
+  "每月上限": "Batas bulanan",
+  "周限额": "Batas mingguan",
+  "5小时限额": "Batas 5 jam",
+  "5小时": "5 jam",
+  "每日": "Harian",
+  "月上限": "Bulanan",
+  "额外": "Ekstra",
+  "额外的使用额度": "Kuota penggunaan ekstra",
+  "额外额度": "Kuota ekstra",
+  "基础额度": "Kuota dasar",
+  "免费额度": "Kuota gratis",
+  "订阅版": "Berlangganan",
+  "赠送版": "Gratis",
+  "免费版": "Gratis",
+  "无限额度": "Tanpa batas",
+  "额度充足": "Kuota cukup",
+  "额度偏低": "Kuota rendah",
+  "额度已用尽": "Kuota habis",
+  "已用尽": "Habis",
+  "已满": "Penuh",
+  "用尽": "Habis",
+  "已限额": "Mencapai batas",
+  "从不过期": "Tidak pernah kedaluwarsa",
+  "正在同步额度…": "Menyinkronkan kuota…",
+  "协议已连接": "Terhubung",
+  "即将重置": "Segera reset",
+  "正常": "Normal",
+  "可用": "Tersedia",
+  "套餐": "Paket",
+  "今日": "Hari ini",
+  "周": "Mingguan",
+};
+
 const BACKEND_PATTERN_RULES: ReadonlyArray<readonly [RegExp, (...args: string[]) => string]> = [
   [/^(.+?)\s*·\s*每日$/, (_, p) => `${tBackend(p)} · Daily`],
   [/^(.+?)\s*·\s*每月$/, (_, p) => `${tBackend(p)} · Monthly`],
@@ -294,12 +340,19 @@ const BACKEND_PATTERN_RULES: ReadonlyArray<readonly [RegExp, (...args: string[])
 ];
 
 export function tBackend(source: string): string {
-  if (language !== "en" || !source || !CJK_RE.test(source)) {
+  if (language === "zh-CN" || !source || !CJK_RE.test(source)) {
     return source;
   }
   const trimmed = source.trim();
-  if (Object.hasOwn(translations, trimmed)) {
-    return translations[trimmed];
+  const dict = translations[language];
+  if (dict && Object.hasOwn(dict, trimmed)) {
+    return dict[trimmed];
+  }
+  if (language === "id") {
+    if (Object.hasOwn(BACKEND_EXACT_ID, trimmed)) {
+      return BACKEND_EXACT_ID[trimmed];
+    }
+    return source;
   }
   if (Object.hasOwn(BACKEND_EXACT_EN, trimmed)) {
     return BACKEND_EXACT_EN[trimmed];

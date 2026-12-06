@@ -702,6 +702,19 @@ async fn set_app_theme(
 }
 
 #[tauri::command]
+async fn get_system_colors(app: AppHandle) -> Result<serde_json::Value, String> {
+  #[cfg(target_os = "android")]
+  {
+    return platform::mobile::get_system_colors(&app).await;
+  }
+  #[cfg(not(target_os = "android"))]
+  {
+    let _ = app;
+    Ok(serde_json::json!({}))
+  }
+}
+
+#[tauri::command]
 async fn set_app_language(
   app: AppHandle,
   webview: tauri::Webview,
@@ -2115,6 +2128,7 @@ pub fn run() {
       set_desktop_drawer_open,
       set_desktop_left_pane_width,
       set_app_theme,
+      get_system_colors,
       set_app_language,
       open_official_site,
       resolve_uuid_conflict,

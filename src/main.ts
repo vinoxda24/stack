@@ -979,6 +979,7 @@ function effectiveTheme(): "light" | "dark" {
 function applyTheme(): void {
   const effective = effectiveTheme();
   document.documentElement.dataset.theme = effective;
+  applySystemPalette();
   void invoke("set_app_theme", {
     mode: themeMode,
     effectiveDark: effective === "dark",
@@ -1008,7 +1009,96 @@ function cycleThemeMode(): void {
   rerenderPreservingScroll();
 }
 
+type SystemToneGroups = Record<string, Record<string, string>>;
+
+let systemToneGroups: SystemToneGroups | null = null;
+let systemColorsRequested = false;
+
+function hexToRgba(hex: string, alpha: number): string | null {
+  const match = /^#?([0-9a-fA-F]{6})$/.exec(hex.trim());
+  if (!match) return null;
+  const value = parseInt(match[1], 16);
+  const r = (value >> 16) & 255;
+  const g = (value >> 8) & 255;
+  const b = value & 255;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+// Material You: on Android 12+ the system dynamic palette is exposed natively;
+// remap the theme variables onto it so the app follows the system colors.
+// Anywhere else the stylesheet default palette stays in effect.
+function applySystemPalette(): void {
+  if (!systemToneGroups) return;
+  const groups = systemToneGroups;
+  const dark = effectiveTheme() === "dark";
+  const root = document.documentElement;
+  const setVar = (name: string, group: string, step: number, alpha?: number): void => {
+    const hex = groups[group]?.[String(step)];
+    if (!hex) return;
+    if (alpha === undefined) {
+      root.style.setProperty(name, hex);
+      return;
+    }
+    const rgba = hexToRgba(hex, alpha);
+    if (rgba) root.style.setProperty(name, rgba);
+  };
+  if (dark) {
+    setVar("--rail-bg", "neutral1", 1000);
+    setVar("--rail-hover", "neutral1", 800);
+    setVar("--rail-active", "accent1", 700);
+    setVar("--list-bg", "neutral1", 900);
+    setVar("--stage-bg", "neutral1", 1000);
+    setVar("--card-hover", "neutral1", 800);
+    setVar("--card-active", "accent1", 700);
+    setVar("--card-active-border", "accent1", 600);
+    setVar("--border", "neutral1", 700);
+    setVar("--border-strong", "neutral1", 600);
+    setVar("--text-main", "neutral1", 50);
+    setVar("--text-sub", "neutral2", 200);
+    setVar("--text-muted", "neutral2", 400);
+    setVar("--primary", "accent1", 200);
+    setVar("--primary-hover", "accent1", 100);
+    setVar("--primary-soft", "accent1", 200, 0.22);
+  } else {
+    setVar("--rail-bg", "neutral1", 50);
+    setVar("--rail-hover", "neutral1", 100);
+    setVar("--rail-active", "accent1", 100);
+    setVar("--list-bg", "neutral1", 10);
+    setVar("--stage-bg", "neutral1", 50);
+    setVar("--card-hover", "neutral1", 100);
+    setVar("--card-active", "accent1", 100);
+    setVar("--card-active-border", "accent1", 200);
+    setVar("--border", "neutral1", 200);
+    setVar("--border-strong", "neutral1", 300);
+    setVar("--text-main", "neutral1", 900);
+    setVar("--text-sub", "neutral2", 700);
+    setVar("--text-muted", "neutral2", 500);
+    setVar("--primary", "accent1", 600);
+    setVar("--primary-hover", "accent1", 700);
+    setVar("--primary-soft", "accent1", 600, 0.11);
+  }
+}
+
+function requestSystemColors(force = false): void {
+  if (systemColorsRequested && !force) return;
+  systemColorsRequested = true;
+  invoke<SystemToneGroups>("get_system_colors")
+    .then((groups) => {
+      if (groups && Object.keys(groups).length > 0) {
+        systemToneGroups = groups;
+        applySystemPalette();
+      }
+    })
+    .catch(() => {});
+}
+
 applyTheme();
+requestSystemColors();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    requestSystemColors(true);
+  }
+});
 systemDarkQuery.addEventListener("change", () => {
   if (themeMode === "system") {
     applyTheme();

@@ -2536,22 +2536,22 @@ body,
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --rail-bg: #111622;
-  --rail-hover: #1b2234;
-  --rail-active: #1d2d4e;
-  --list-bg: #151b28;
-  --stage-bg: #0f141f;
-  --card-hover: #1b2334;
-  --card-active: #1a2a47;
-  --card-active-border: #2e538d;
-  --border: #252f44;
-  --border-strong: #33415c;
+  --rail-bg: #0e1821;
+  --rail-hover: #1a2835;
+  --rail-active: #14332e;
+  --list-bg: #111d29;
+  --stage-bg: #0e1821;
+  --card-hover: #1a2835;
+  --card-active: #14332e;
+  --card-active-border: #0e9f8a;
+  --border: #21303f;
+  --border-strong: #2e4256;
   --text-main: #f1f5f9;
   --text-sub: #94a3b8;
   --text-muted: #64748b;
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
-  --primary-soft: rgba(59, 130, 246, 0.22);
+  --primary: #10e0c0;
+  --primary-hover: #0cc7ab;
+  --primary-soft: rgba(16, 224, 192, 0.18);
   --online: #10b981;
   --danger: #f87171;
   --danger-hover: #ef4444;
@@ -6582,27 +6582,27 @@ body,
 }
 
 :root[data-theme="dark"] .desktop-shell.wx-desktop {
-  --wx-rail-bg: #1c1c1c;
+  --wx-rail-bg: #0e1821;
   --wx-rail-icon: #8f8f8f;
   --wx-rail-hover: rgba(255, 255, 255, 0.07);
   --wx-rail-hover-text: #ffffff;
-  --wx-rail-active: #07c160;
+  --wx-rail-active: #10e0c0;
   --wx-rail-divider: rgba(255, 255, 255, 0.08);
-  --wx-list-bg: #1e1e1e;
-  --wx-list-hover: #282828;
-  --wx-list-active: #313131;
-  --wx-stage-bg: #111111;
-  --wx-header-bg: #191919;
-  --wx-drawer-bg: #191919;
-  --wx-composer-bg: #161616;
-  --wx-card-bg: #242424;
-  --wx-input-bg: #2a2a2a;
-  --wx-border: #2b2b2b;
-  --wx-bubble-user: #2b6e3f;
-  --wx-bubble-user-text: #f3f4f6;
+  --wx-list-bg: #111d29;
+  --wx-list-hover: #1a2835;
+  --wx-list-active: #223140;
+  --wx-stage-bg: #0e1821;
+  --wx-header-bg: #111d29;
+  --wx-drawer-bg: #111d29;
+  --wx-composer-bg: #0f1b26;
+  --wx-card-bg: #16222e;
+  --wx-input-bg: #1a2835;
+  --wx-border: #223140;
+  --wx-bubble-user: #10e0c0;
+  --wx-bubble-user-text: #052e28;
   --wx-bubble-ai: #262626;
-  --wx-accent: #07c160;
-  --wx-accent-hover: #09d169;
+  --wx-accent: #10e0c0;
+  --wx-accent-hover: #0cc7ab;
   --wx-text: #e8e8e8;
   --wx-text-sub: #9ca3af;
   --wx-text-muted: #6b7280;
@@ -9048,21 +9048,21 @@ body,
 }
 
 :root[data-theme="dark"] .wx-mobile {
-  --wx-mob-bg: #111111;
-  --wx-mob-bar: #111111;
-  --wx-mob-surface: #191919;
-  --wx-mob-hover: #242424;
-  --wx-mob-active: #2c2c2c;
+  --wx-mob-bg: #0e1821;
+  --wx-mob-bar: #111d29;
+  --wx-mob-surface: #16222e;
+  --wx-mob-hover: #1a2835;
+  --wx-mob-active: #223140;
   --wx-mob-divider: rgba(255, 255, 255, 0.08);
-  --wx-mob-search-bg: #1f1f1f;
+  --wx-mob-search-bg: #1a2835;
   --wx-mob-text: #e6e6e6;
   --wx-mob-sub: #8e8e93;
   --wx-mob-muted: #636366;
-  --wx-mob-accent: #07c160;
-  --wx-mob-bubble-user: #2b7a4b;
-  --wx-mob-bubble-user-text: #e9f9ef;
-  --wx-mob-bubble-ai: #262626;
-  --wx-mob-composer-bg: #181818;
+  --wx-mob-accent: #10e0c0;
+  --wx-mob-bubble-user: #10e0c0;
+  --wx-mob-bubble-user-text: #052e28;
+  --wx-mob-bubble-ai: #1a2835;
+  --wx-mob-composer-bg: #0f1b26;
 }
 
 .wx-mobile .wx-mob-header {

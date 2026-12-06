@@ -7,11 +7,11 @@ use tauri::Emitter;
 use url::Url;
 
 const LATEST_MANIFEST_URL: &str =
-  "https://github.com/ldjx7/multi-agent-account-manager/releases/latest/download/latest.json";
+  "https://github.com/vinoxda24/stack/releases/latest/download/latest.json";
 const GITHUB_LATEST_API_URL: &str =
-  "https://api.github.com/repos/ldjx7/multi-agent-account-manager/releases/latest";
+  "https://api.github.com/repos/vinoxda24/stack/releases/latest";
 const RELEASES_PAGE_URL: &str =
-  "https://github.com/ldjx7/multi-agent-account-manager/releases";
+  "https://github.com/vinoxda24/stack/releases";
 
 static UPDATE_IN_FLIGHT: AtomicBool = AtomicBool::new(false);
 
@@ -934,10 +934,10 @@ pub async fn open_external_url(app: &AppHandle, raw_url: &str) -> Result<(), Str
 }
 
 const COMMUNITY_QR_JSON_URL: &str =
-  "https://raw.githubusercontent.com/ldjx7/multi-agent-account-manager/main/community.json";
+  "https://raw.githubusercontent.com/vinoxda24/stack/main/community.json";
 const COMMUNITY_DISCUSSIONS_URL: &str =
-  "https://github.com/ldjx7/multi-agent-account-manager/discussions";
-const COMMUNITY_TELEGRAM_URL: &str = "https://t.me/+MvesIGdQFGxiODk9";
+  "https://github.com/vinoxda24/stack";
+const COMMUNITY_TELEGRAM_URL: &str = "";
 const MAX_QR_IMAGE_BYTES: usize = 2 * 1024 * 1024;
 static COMMUNITY_QR_CACHE: tokio::sync::OnceCell<
   tokio::sync::Mutex<Option<(std::time::Instant, CommunityQrInfo)>>,

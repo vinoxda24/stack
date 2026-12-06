@@ -1059,6 +1059,47 @@ function applySystemPalette(): void {
     setVar("--primary", "accent1", 200);
     setVar("--primary-hover", "accent1", 100);
     setVar("--primary-soft", "accent1", 200, 0.22);
+    // WeChat-style desktop chat variables.
+    setVar("--wx-rail-bg", "neutral1", 1000);
+    setVar("--wx-rail-icon", "neutral2", 200);
+    setVar("--wx-rail-hover", "neutral1", 0, 0.07);
+    setVar("--wx-rail-hover-text", "neutral1", 50);
+    setVar("--wx-rail-active", "accent1", 200);
+    setVar("--wx-rail-divider", "neutral1", 200, 0.14);
+    setVar("--wx-list-bg", "neutral1", 900);
+    setVar("--wx-list-hover", "neutral1", 800);
+    setVar("--wx-list-active", "neutral1", 700);
+    setVar("--wx-stage-bg", "neutral1", 1000);
+    setVar("--wx-header-bg", "neutral1", 900);
+    setVar("--wx-drawer-bg", "neutral1", 900);
+    setVar("--wx-composer-bg", "neutral1", 900);
+    setVar("--wx-card-bg", "neutral1", 800);
+    setVar("--wx-input-bg", "neutral1", 800);
+    setVar("--wx-border", "neutral1", 700);
+    setVar("--wx-bubble-user", "accent1", 700);
+    setVar("--wx-bubble-user-text", "accent1", 100);
+    setVar("--wx-bubble-ai", "neutral1", 800);
+    setVar("--wx-accent", "accent1", 200);
+    setVar("--wx-accent-hover", "accent1", 100);
+    setVar("--wx-text", "neutral1", 50);
+    setVar("--wx-text-sub", "neutral2", 200);
+    setVar("--wx-text-muted", "neutral2", 400);
+    // Mobile chat variables (the phone UI).
+    setVar("--wx-mob-bg", "neutral1", 1000);
+    setVar("--wx-mob-bar", "neutral1", 1000);
+    setVar("--wx-mob-surface", "neutral1", 900);
+    setVar("--wx-mob-hover", "neutral1", 800);
+    setVar("--wx-mob-active", "neutral1", 700);
+    setVar("--wx-mob-divider", "neutral1", 700);
+    setVar("--wx-mob-search-bg", "neutral1", 800);
+    setVar("--wx-mob-text", "neutral1", 50);
+    setVar("--wx-mob-sub", "neutral2", 200);
+    setVar("--wx-mob-muted", "neutral2", 400);
+    setVar("--wx-mob-accent", "accent1", 200);
+    setVar("--wx-mob-bubble-user", "accent1", 700);
+    setVar("--wx-mob-bubble-user-text", "accent1", 100);
+    setVar("--wx-mob-bubble-ai", "neutral1", 800);
+    setVar("--wx-mob-composer-bg", "neutral1", 900);
   } else {
     setVar("--rail-bg", "neutral1", 50);
     setVar("--rail-hover", "neutral1", 100);
@@ -1076,6 +1117,47 @@ function applySystemPalette(): void {
     setVar("--primary", "accent1", 600);
     setVar("--primary-hover", "accent1", 700);
     setVar("--primary-soft", "accent1", 600, 0.11);
+    // WeChat-style desktop chat variables.
+    setVar("--wx-rail-bg", "neutral1", 100);
+    setVar("--wx-rail-icon", "neutral2", 600);
+    setVar("--wx-rail-hover", "neutral1", 900, 0.06);
+    setVar("--wx-rail-hover-text", "neutral1", 900);
+    setVar("--wx-rail-active", "accent1", 600);
+    setVar("--wx-rail-divider", "neutral1", 200);
+    setVar("--wx-list-bg", "neutral1", 50);
+    setVar("--wx-list-hover", "neutral1", 100);
+    setVar("--wx-list-active", "neutral1", 200);
+    setVar("--wx-stage-bg", "neutral1", 50);
+    setVar("--wx-header-bg", "neutral1", 50);
+    setVar("--wx-drawer-bg", "neutral1", 50);
+    setVar("--wx-composer-bg", "neutral1", 50);
+    setVar("--wx-card-bg", "neutral1", 10);
+    setVar("--wx-input-bg", "neutral1", 100);
+    setVar("--wx-border", "neutral1", 200);
+    setVar("--wx-bubble-user", "accent1", 100);
+    setVar("--wx-bubble-user-text", "accent1", 900);
+    setVar("--wx-bubble-ai", "neutral1", 10);
+    setVar("--wx-accent", "accent1", 600);
+    setVar("--wx-accent-hover", "accent1", 700);
+    setVar("--wx-text", "neutral1", 900);
+    setVar("--wx-text-sub", "neutral2", 700);
+    setVar("--wx-text-muted", "neutral2", 500);
+    // Mobile chat variables (the phone UI).
+    setVar("--wx-mob-bg", "neutral1", 100);
+    setVar("--wx-mob-bar", "neutral1", 100);
+    setVar("--wx-mob-surface", "neutral1", 10);
+    setVar("--wx-mob-hover", "neutral1", 100);
+    setVar("--wx-mob-active", "neutral1", 200);
+    setVar("--wx-mob-divider", "neutral1", 200);
+    setVar("--wx-mob-search-bg", "neutral1", 10);
+    setVar("--wx-mob-text", "neutral1", 900);
+    setVar("--wx-mob-sub", "neutral2", 700);
+    setVar("--wx-mob-muted", "neutral2", 500);
+    setVar("--wx-mob-accent", "accent1", 600);
+    setVar("--wx-mob-bubble-user", "accent1", 100);
+    setVar("--wx-mob-bubble-user-text", "accent1", 900);
+    setVar("--wx-mob-bubble-ai", "neutral1", 10);
+    setVar("--wx-mob-composer-bg", "neutral1", 50);
   }
 }
 
